@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import FadeIn from './FadeIn.jsx'
+import FadeIn, { EASE_OUT } from './FadeIn.jsx'
 
 const defaultFaqs = [
   {
@@ -31,32 +31,39 @@ const defaultFaqs = [
 
 function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false)
+  const id = useId()
 
   return (
     <div className={`faq-item${open ? ' open' : ''}`}>
-      <div className="faq-summary" onClick={() => setOpen(o => !o)} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && setOpen(o => !o)}>
-        {q}
-        <motion.span
-          className="faq-icon"
-          animate={{ rotate: open ? 45 : 0 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 26 }}
+      <h3 className="faq-q">
+        <button
+          type="button"
+          className="faq-summary"
+          aria-expanded={open}
+          aria-controls={`${id}-panel`}
+          id={`${id}-button`}
+          onClick={() => setOpen((o) => !o)}
         >
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-            <path d="M5 1v8M1 5h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </motion.span>
-      </div>
+          <span>{q}</span>
+          <span className="faq-icon" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M5 1v8M1 5h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </span>
+        </button>
+      </h3>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
-            className="faq-body"
+            id={`${id}-panel`}
+            role="region"
+            aria-labelledby={`${id}-button`}
+            className="faq-panel"
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.2, 0.7, 0.2, 1] }}
-            style={{ overflow: 'hidden' }}
+            animate={{ height: 'auto', opacity: 1, transition: { duration: 0.28, ease: EASE_OUT } }}
+            exit={{ height: 0, opacity: 0, transition: { duration: 0.2, ease: EASE_OUT } }}
           >
-            {a}
+            <p className="faq-body">{a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -66,19 +73,20 @@ function FAQItem({ q, a }) {
 
 export default function FAQ({ faqs = defaultFaqs }) {
   return (
-    <section id="faq">
-      <div className="wrap">
-        <FadeIn><span className="eyebrow"><span className="dot" /> FAQ</span></FadeIn>
-        <FadeIn delay={0.05}><h2 className="section-title">Common questions.</h2></FadeIn>
-        <FadeIn delay={0.1}><p className="section-sub">Straight answers to the things people actually ask before signing.</p></FadeIn>
-
-        <div className="faq-list">
-          {faqs.map((f, i) => (
-            <FadeIn key={f.q} delay={0.04 * i}>
-              <FAQItem q={f.q} a={f.a} />
-            </FadeIn>
-          ))}
+    <section id="faq" className="faq-section">
+      <div className="wrap faq-layout">
+        <div className="faq-intro">
+          <FadeIn><h2 className="section-title">Common questions.</h2></FadeIn>
+          <FadeIn delay={0.06}>
+            <p className="section-sub">Straight answers to the things people actually ask before signing.</p>
+          </FadeIn>
         </div>
+
+        <FadeIn delay={0.1} className="faq-list">
+          {faqs.map((f) => (
+            <FAQItem key={f.q} q={f.q} a={f.a} />
+          ))}
+        </FadeIn>
       </div>
     </section>
   )

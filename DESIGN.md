@@ -1,6 +1,6 @@
 ---
 name: Solvance
-description: Digital agency for businesses at every growth stage — from first website to custom AI systems.
+description: Problem-first solutions shop — find the bottleneck, then build the site, software, AI system, or training that removes it.
 colors:
   studio-void: "#0A0A0C"
   elevated-dark: "#111114"
@@ -229,6 +229,14 @@ The reusable wrapper that makes every card feel physically alive. Built on Frame
 - Spring: `stiffness: 300, damping: 22`.
 - Every major card in the system (vertical cards, case study cards, pricing tiers, FAQ cards) uses SpringCard as its container.
 
+
+## 5b. Homepage composition (JT-inspired proof flow)
+
+The live home page follows a proof-led sequence, not four equal service chapters:
+
+Hero → Pain → Work (capability demos; named cases gated) → Why now → Outcomes → Principles → Security → Team → FAQ → Audit (“Let’s find what’s worth building”).
+
+Keep Studio Void, Geist, and SpringCard. Do not import warm-white / orange JT palette. Capability panels must be labeled demos. Named-client proof stays out of code until approved.
 
 ## 6. Do's and Don'ts
 

@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
+import { LEGAL } from './LegalPage.jsx'
+import { goToSection, navigate } from '../lib/scroll.js'
 
-function navigate(href) {
-  history.pushState({}, '', href)
-  window.dispatchEvent(new Event('locationchange'))
-}
-
-function scrollTo(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+// Plain clicks route in-app; modified clicks (new tab, etc.) stay native.
+const spaLink = (href) => (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  e.preventDefault()
+  navigate(href)
 }
 
 const LinkedInIcon = () => (
@@ -28,10 +28,16 @@ const XIcon = () => (
 )
 
 const siteLinks = [
-  { href: '#systems',  label: 'AI Systems' },
-  { href: '#training', label: 'AI Training' },
-  { href: '#team',     label: 'Team' },
-  { href: '#faq',      label: 'FAQ' },
+  { href: '#work', label: 'Work' },
+  { href: '#why-now', label: 'Why Now' },
+  { href: '#security', label: 'Security' },
+]
+
+const legalLinks = [
+  { href: '/terms-of-service', label: 'Terms of Service' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+  { href: '/refund-policy', label: 'Refund Policy' },
+  { href: '/cancellation-policy', label: 'Cancellation Policy' },
 ]
 
 const socials = [
@@ -46,20 +52,31 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-inner">
           <div className="footer-brand">
-            <button className="brand nav-home-btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <button className="brand nav-home-btn" onClick={() => navigate('/')}>
               <span className="mk" />
               Solvance
             </button>
-            <p className="footer-tagline">AI Agents. AI Training. Custom Systems.<br />Solvance Business Solutions.</p>
+            <p className="footer-tagline">
+              Find the bottleneck. Build the fix.<br />
+              {LEGAL.entity}<br />
+              {LEGAL.address}
+            </p>
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
             {siteLinks.map(l => (
-              <button key={l.href} className="footer-nav-btn" onClick={() => scrollTo(l.href.slice(1))}>
+              <button key={l.href} className="footer-nav-btn" onClick={() => goToSection(l.href.slice(1))}>
                 {l.label}
               </button>
             ))}
-            <a href="/privacy" style={{ fontSize: 14, color: 'var(--mute)', transition: 'color .2s' }}>Privacy</a>
+          </nav>
+
+          <nav className="footer-nav" aria-label="Legal">
+            {legalLinks.map(l => (
+              <a key={l.href} href={l.href} className="footer-nav-btn" onClick={spaLink(l.href)}>
+                {l.label}
+              </a>
+            ))}
           </nav>
 
           <div className="footer-social">
@@ -81,11 +98,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-base">
-          <span>© 2026 Solvance Business Solutions</span>
-          <div className="footer-legal">
-            <a href="/privacy">Privacy</a>
-            <a href="#">Terms</a>
-          </div>
+          <span>© 2026 {LEGAL.entity}. All rights reserved.</span>
+          <span>Legal pages updated {LEGAL.effectiveDate}</span>
         </div>
       </div>
     </footer>

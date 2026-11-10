@@ -5,8 +5,12 @@
 - `DESIGN.md` — full design system: colors, typography, components, do/don'ts
 
 ## Business
-AI consulting firm for SMBs. Two services: **AI Agents & Automation**, **AI Teaching & Training**.
-This is NOT a web/ads agency. Ignore any old references to Websites/SEO, Ads/Marketing, or Custom Builds as a service.
+Problem-first solutions shop for SMBs. One-line: Solvance finds the bottleneck, then builds the system that removes it.
+
+**Measures (not a menu of equal products):** Websites · Custom software & apps · AI systems & automation · Training & teaching.
+The product is the diagnosis and the build. Ads/SEO retainers are not offered — ignore old `/websites-seo` and `/ads-marketing` routes.
+
+Never demote websites or custom software to "Other" or frame them as outside the brief. Never position Solvance as AI-only.
 
 ## Tech stack
 - React SPA (Vite). No React Router — routing via `pushState` + `locationchange` custom event.

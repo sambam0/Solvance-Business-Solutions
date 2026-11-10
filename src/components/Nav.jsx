@@ -1,47 +1,39 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { goToSection, navigate, scrollToTop } from '../lib/scroll.js'
 
 const links = [
-  { href: '#systems',  label: 'AI Systems' },
-  { href: '#training', label: 'AI Training' },
-  { href: '#team',     label: 'Team' },
-  { href: '#faq',      label: 'FAQ' },
-  { href: '/other',    label: 'Other' },
+  { href: '#work', label: 'Our work' },
+  { href: '#why-now', label: 'Why now' },
+  { href: '#security', label: 'Security' },
 ]
-
-function scrollTo(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-}
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(null)
   const [path, setPath] = useState(window.location.pathname)
-  const observerRef = useRef(null)
 
-  // Track which section is in view
+  // Scroll-spy: watch every section so the pill clears when the visitor is
+  // somewhere the nav doesn't link to (team, FAQ, audit).
   useEffect(() => {
-    const anchorLinks = links.filter(l => l.href.startsWith('#'))
-    const ids = anchorLinks.map(l => l.href.slice(1))
-    const sections = ids.map(id => document.getElementById(id)).filter(Boolean)
+    const sections = [...document.querySelectorAll('main section[id]')]
     if (!sections.length) return
 
-    observerRef.current = new IntersectionObserver(
-      entries => {
+    const observer = new IntersectionObserver(
+      (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive('#' + entry.target.id)
-          }
+          if (!entry.isIntersecting) continue
+          const href = '#' + entry.target.id
+          setActive(links.some((l) => l.href === href) ? href : null)
         }
       },
       { rootMargin: '-40% 0px -55% 0px' }
     )
 
-    sections.forEach(s => observerRef.current.observe(s))
-    return () => observerRef.current?.disconnect()
-  }, [])
+    sections.forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
+  }, [path])
 
-  // Track path for page-based active state
   useEffect(() => {
     const onNav = () => setPath(window.location.pathname)
     window.addEventListener('popstate', onNav)
@@ -52,39 +44,40 @@ export default function Nav() {
     }
   }, [])
 
-  const goAudit = useCallback(() => {
-    scrollTo('audit')
-    setOpen(false)
-  }, [])
-
-  const handleLink = useCallback((href) => {
-    if (href.startsWith('#')) {
-      if (window.location.pathname !== '/') {
-        sessionStorage.setItem('scrollTarget', href.slice(1))
-        history.pushState({}, '', '/')
-        window.dispatchEvent(new Event('locationchange'))
-      } else {
-        scrollTo(href.slice(1))
-      }
-    } else {
-      history.pushState({}, '', href)
-      window.dispatchEvent(new Event('locationchange'))
+  // The open menu closes on Escape, on a tap outside it, and when the
+  // viewport grows past the breakpoint where the hamburger exists.
+  useEffect(() => {
+    if (!open) return
+    const close = () => setOpen(false)
+    const onKey = (e) => { if (e.key === 'Escape') close() }
+    const onPointer = (e) => {
+      if (!e.target.closest('nav.top, .mobile-nav')) close()
     }
+    const wide = window.matchMedia('(min-width: 901px)')
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    wide.addEventListener('change', close)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+      wide.removeEventListener('change', close)
+    }
+  }, [open])
+
+  const go = useCallback((id) => {
+    goToSection(id)
     setOpen(false)
   }, [])
 
   const handleBrand = useCallback(() => {
-    if (window.location.pathname !== '/') {
-      history.pushState({}, '', '/')
-      window.dispatchEvent(new Event('locationchange'))
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
+    if (window.location.pathname !== '/') navigate('/')
+    else scrollToTop()
+    setOpen(false)
   }, [])
 
   return (
     <>
-      <nav className="top">
+      <nav className="top" aria-label="Main">
         <div className="wrap row">
           <button
             className="brand nav-home-btn"
@@ -96,14 +89,14 @@ export default function Nav() {
           </button>
 
           <div className="nav-links">
-            {links.map(l => {
-              const isActive = (l.href.startsWith('#') && active === l.href) ||
-                               (l.href.startsWith('/') && path === l.href)
+            {links.map((l) => {
+              const isActive = active === l.href && path === '/'
               return (
                 <button
                   key={l.href}
-                  onClick={() => handleLink(l.href)}
+                  onClick={() => go(l.href.slice(1))}
                   className={isActive ? 'active' : ''}
+                  aria-current={isActive ? 'true' : undefined}
                 >
                   {isActive && (
                     <motion.span
@@ -119,20 +112,15 @@ export default function Nav() {
           </div>
 
           <div className="nav-cta">
-            <motion.button
-              className="btn brand"
-              onClick={goAudit}
-              whileHover={{ y: -2, scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-            >
-              Get started <span className="arrow">→</span>
-            </motion.button>
+            <button className="btn brand" onClick={() => go('audit')}>
+              Book a free audit <span className="arrow">→</span>
+            </button>
             <button
               className={`hamburger${open ? ' open' : ''}`}
-              onClick={() => setOpen(o => !o)}
-              aria-label="Toggle navigation"
+              onClick={() => setOpen((o) => !o)}
+              aria-label={open ? 'Close navigation' : 'Open navigation'}
               aria-expanded={open}
+              aria-controls="mobile-nav"
             >
               <span /><span /><span />
             </button>
@@ -143,25 +131,17 @@ export default function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-nav"
             className="mobile-nav"
-            initial={{ opacity: 0, y: -12, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] } }}
+            exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.14, ease: [0.23, 1, 0.32, 1] } }}
           >
-            {links.map(l => (
-              <button key={l.href} className="mobile-link" onClick={() => handleLink(l.href)}>
+            {links.map((l) => (
+              <button key={l.href} className="mobile-link" onClick={() => go(l.href.slice(1))}>
                 {l.label}
               </button>
             ))}
-            <motion.button
-              className="btn brand"
-              style={{ marginTop: 8, justifyContent: 'center' }}
-              onClick={goAudit}
-              whileTap={{ scale: 0.97 }}
-            >
-              Get started →
-            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>
