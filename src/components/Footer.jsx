@@ -69,6 +69,9 @@ export default function Footer() {
                 {l.label}
               </button>
             ))}
+            <a className="footer-nav-btn" href="https://portal.solvance.net">
+              Client login
+            </a>
           </nav>
 
           <nav className="footer-nav" aria-label="Legal">
