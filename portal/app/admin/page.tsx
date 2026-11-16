@@ -5,7 +5,7 @@ import StatusPill from '@/components/StatusPill'
 import { requireAdmin } from '@/lib/auth/viewer'
 import { listInbox, listProjectsOverview, type InboxItem } from '@/lib/data/admin'
 import {
-  ageLabel,
+  lastMoveLabel,
   stageLabel,
   ticketStatusLabelAdmin,
   ticketTone,
@@ -15,35 +15,21 @@ import {
 function InboxRow({ item }: { item: InboxItem }) {
   return (
     <Link href={`/admin/tickets/${item.id}`} className="list-row">
-      <div style={{ display: 'grid', gap: 2, minWidth: 0 }}>
-        <span className="muted" style={{ fontSize: 13 }}>
+      <div style={{ minWidth: 0 }}>
+        <div className="list-row-sub">
           {item.organizationName} · {item.projectName}
-        </span>
-        <strong>{item.title}</strong>
+        </div>
+        <div className="list-row-title">{item.title}</div>
       </div>
-      <div className="row" style={{ flexShrink: 0 }}>
+      <div className="list-row-meta">
         <StatusPill
           label={ticketStatusLabelAdmin(item.status)}
           tone={ticketTone(item.status)}
         />
-        <span className="mono muted" style={{ fontSize: 12 }}>
-          {ticketTypeLabel(item.type)}
-        </span>
-        <span className="mono muted" style={{ fontSize: 12 }} title="Time since last message">
-          {ageLabel(item.lastMessageAt)}
-        </span>
+        <span>{ticketTypeLabel(item.type)}</span>
+        <span>{lastMoveLabel(item.lastMessageByRole, 'admin', item.lastMessageAt)}</span>
       </div>
     </Link>
-  )
-}
-
-function InboxList({ items }: { items: InboxItem[] }) {
-  return (
-    <div className="surface">
-      {items.map((item) => (
-        <InboxRow key={item.id} item={item} />
-      ))}
-    </div>
   )
 }
 
@@ -55,81 +41,118 @@ export default async function AdminPage() {
   ])
 
   return (
-    <div className="stack">
-      <h1>Inbox</h1>
+    <div className="board">
+      <header className="page-header">
+        <h1>Inbox</h1>
+        <p>What needs a move from Solvance, then the rest of the board.</p>
+      </header>
 
       <section className="stack-sm">
-        <div className="row">
-          <h2>Needs your reply</h2>
-          <span className="pill">{needsReply.length}</span>
+        <div className="section-head">
+          <h2 className="emphasis">Needs you</h2>
+          <span className="count">{needsReply.length}</span>
         </div>
         {needsReply.length === 0 ? (
-          <p className="ink-2">Nothing waiting on you.</p>
+          <p className="empty">Nothing waiting on you.</p>
         ) : (
-          <InboxList items={needsReply} />
-        )}
-      </section>
-
-      {otherOpen.length > 0 ? (
-        <section className="stack-sm">
-          <div className="row">
-            <h2>Open, not waiting on you</h2>
-            <span className="pill">{otherOpen.length}</span>
-          </div>
-          <InboxList items={otherOpen} />
-        </section>
-      ) : null}
-
-      <section className="stack-sm">
-        <h2>Projects</h2>
-        {projects.length === 0 ? (
-          <p className="ink-2">
-            No active projects. Create one from a <Link href="/admin/clients" style={{ textDecoration: 'underline' }}>client</Link> page.
-          </p>
-        ) : (
-          <div
-            style={{
-              display: 'grid',
-              gap: 'var(--sp-sm)',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-            }}
-          >
-            {projects.map((project) => (
-              <SpringCard
-                key={project.id}
-                href={`/admin/projects/${project.id}`}
-                style={{ display: 'grid', gap: 8, padding: 20, alignContent: 'start' }}
-              >
-                <span className="muted" style={{ fontSize: 13 }}>
-                  {project.organizationName}
-                </span>
-                <h3>{project.name}</h3>
-                <div className="row">
-                  <span className="pill">{stageLabel(project.stage)}</span>
-                  {project.quietDays !== null ? (
-                    <span className="quiet-flag">Quiet for {project.quietDays} days</span>
-                  ) : null}
-                </div>
-                {project.statusLine ? (
-                  <p className="ink-2" style={{ fontSize: 14 }}>
-                    {project.statusLine}
-                  </p>
-                ) : null}
-                <p className="mono muted" style={{ fontSize: 12 }}>
-                  Next: {project.nextMilestone ?? 'none set'}
-                  <br />
-                  Last update:{' '}
-                  {project.lastPublishedAt ? (
-                    <LocalTime value={project.lastPublishedAt} dateOnly />
-                  ) : (
-                    'none yet'
-                  )}
-                </p>
-              </SpringCard>
+          <SpringCard hoverY={0} className="list list-lead">
+            {needsReply.map((item) => (
+              <InboxRow key={item.id} item={item} />
             ))}
-          </div>
+          </SpringCard>
         )}
       </section>
+
+      <div className="board-split">
+        {otherOpen.length > 0 ? (
+          <section className="stack-sm">
+            <div className="section-head">
+              <h2>Open</h2>
+              <span className="count">{otherOpen.length}</span>
+            </div>
+            <div className="list">
+              {otherOpen.map((item) => (
+                <InboxRow key={item.id} item={item} />
+              ))}
+            </div>
+          </section>
+        ) : (
+          <div />
+        )}
+
+        <section className="stack-sm">
+          <div className="section-head">
+            <h2>Projects</h2>
+            <span className="count">{projects.length}</span>
+          </div>
+          {projects.length === 0 ? (
+            <p className="empty">
+              No active projects. Create one from a{' '}
+              <Link href="/admin/clients" className="link-quiet">
+                client
+              </Link>{' '}
+              page.
+            </p>
+          ) : (
+            <div className="list">
+              {projects.map((project) => (
+                <Link
+                  key={project.id}
+                  href={`/admin/projects/${project.id}`}
+                  className="list-row"
+                >
+                  <div style={{ minWidth: 0 }}>
+                    <div className="list-row-sub">{project.organizationName}</div>
+                    <div className="list-row-title">{project.name}</div>
+                    {project.statusLine ? (
+                      <p className="ink-2" style={{ fontSize: 13, marginTop: 4 }}>
+                        {project.statusLine}
+                      </p>
+                    ) : null}
+                    {project.scopeTotal > 0 ? (
+                      <div style={{ display: 'grid', gap: 5, marginTop: 8, maxWidth: 220 }}>
+                        <div className="scope-bar" style={{ height: 3.5 }}>
+                          {project.scopeDone > 0 ? (
+                            <div
+                              className="scope-bar-done"
+                              style={{ width: `${(project.scopeDone / project.scopeTotal) * 100}%` }}
+                            />
+                          ) : null}
+                          {project.scopeBuilding > 0 ? (
+                            <div
+                              className="scope-bar-building"
+                              style={{ width: `${(project.scopeBuilding / project.scopeTotal) * 100}%` }}
+                            />
+                          ) : null}
+                        </div>
+                        <span className="muted" style={{ fontSize: 11.5 }}>
+                          {project.scopeDone}/{project.scopeTotal} shipped
+                          {project.scopeBuilding > 0 ? ` · ${project.scopeBuilding} building` : ''}
+                        </span>
+                      </div>
+                    ) : null}
+                  </div>
+                  <div className="list-row-meta-stack">
+                    <span>{stageLabel(project.stage)}</span>
+                    <span>Next: {project.nextMilestone ?? 'none set'}</span>
+                    <span>
+                      Updated{' '}
+                      {project.lastPublishedAt ? (
+                        <LocalTime value={project.lastPublishedAt} dateOnly />
+                      ) : (
+                        'never'
+                      )}
+                    </span>
+                    {project.quietDays !== null ? (
+                      <span className="quiet-flag">Quiet {project.quietDays}d</span>
+                    ) : null}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   )
 }

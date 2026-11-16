@@ -6,6 +6,7 @@ import {
   milestones,
   organizations,
   projects,
+  scopeItems,
   tickets,
   updates,
 } from '../db/schema'
@@ -31,6 +32,7 @@ export type ClientProjectView = {
     measure: string
     stage: string
     statusLine: string
+    scopeBrief: string
     previewUrl: string | null
     targetDate: string | null
     organizationId: string
@@ -49,6 +51,15 @@ export type ClientProjectView = {
     title: string
     detail: string | null
   }>
+  scopeItems: Array<{
+    id: string
+    area: string | null
+    title: string
+    detail: string | null
+    status: string
+    completedAt: Date | null
+    position: number
+  }>
   updates: Array<{
     id: string
     title: string
@@ -61,6 +72,7 @@ export type ClientProjectView = {
     type: string
     status: string
     lastMessageAt: Date
+    lastMessageByRole: string
   }>
 }
 
@@ -107,6 +119,7 @@ export async function getProjectView(
       measure: projects.measure,
       stage: projects.stage,
       statusLine: projects.statusLine,
+      scopeBrief: projects.scopeBrief,
       previewUrl: projects.previewUrl,
       targetDate: projects.targetDate,
       organizationId: projects.organizationId,
@@ -125,7 +138,7 @@ export async function getProjectView(
 
   if (!project) return null
 
-  const [milestoneRows, actionRows, updateRows, ticketRows] = await Promise.all([
+  const [milestoneRows, actionRows, scopeRows, updateRows, ticketRows] = await Promise.all([
     db
       .select({
         id: milestones.id,
@@ -149,6 +162,19 @@ export async function getProjectView(
       .orderBy(asc(actionItems.createdAt)),
     db
       .select({
+        id: scopeItems.id,
+        area: scopeItems.area,
+        title: scopeItems.title,
+        detail: scopeItems.detail,
+        status: scopeItems.status,
+        completedAt: scopeItems.completedAt,
+        position: scopeItems.position,
+      })
+      .from(scopeItems)
+      .where(eq(scopeItems.projectId, project.id))
+      .orderBy(asc(scopeItems.position), asc(scopeItems.createdAt)),
+    db
+      .select({
         id: updates.id,
         title: updates.title,
         body: updates.body,
@@ -169,6 +195,7 @@ export async function getProjectView(
         type: tickets.type,
         status: tickets.status,
         lastMessageAt: tickets.lastMessageAt,
+        lastMessageByRole: tickets.lastMessageByRole,
       })
       .from(tickets)
       .where(eq(tickets.projectId, project.id))
@@ -183,6 +210,7 @@ export async function getProjectView(
     },
     milestones: milestoneRows,
     actionItems: actionRows,
+    scopeItems: scopeRows,
     updates: updateRows
       .filter((u): u is typeof u & { publishedAt: Date } => !!u.publishedAt)
       .map((u) => ({

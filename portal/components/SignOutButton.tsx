@@ -8,8 +8,7 @@ export default function SignOutButton() {
   return (
     <button
       type="button"
-      className="btn ghost"
-      style={{ minHeight: 36, padding: '6px 12px' }}
+      className="btn text"
       onClick={() =>
         authClient.signOut({
           fetchOptions: {

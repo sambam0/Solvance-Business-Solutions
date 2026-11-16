@@ -3,11 +3,11 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { createTicketAction } from '@/lib/actions/tickets'
-import { TICKET_TYPE_LABELS_CLIENT } from '@/lib/labels'
+import { TICKET_TYPE_LABELS } from '@/lib/labels'
 
-type TicketType = keyof typeof TICKET_TYPE_LABELS_CLIENT
+type TicketType = keyof typeof TICKET_TYPE_LABELS
 
-const TYPES = Object.keys(TICKET_TYPE_LABELS_CLIENT) as TicketType[]
+const TYPES = Object.keys(TICKET_TYPE_LABELS) as TicketType[]
 
 export default function NewTicketForm({
   projectId,
@@ -83,7 +83,7 @@ export default function NewTicketForm({
                 checked={type === value}
                 onChange={() => setType(value)}
               />
-              {TICKET_TYPE_LABELS_CLIENT[value]}
+              {TICKET_TYPE_LABELS[value]}
             </label>
           ))}
         </div>

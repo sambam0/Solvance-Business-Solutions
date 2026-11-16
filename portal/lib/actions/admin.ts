@@ -7,10 +7,14 @@ import {
   actionItemSchema,
   inviteSchema,
   milestoneSchema,
+  organizationNotesSchema,
   organizationSchema,
   projectCreateSchema,
   projectUpdateSchema,
   safeParseForm,
+  scopeBriefSchema,
+  scopeItemSchema,
+  scopeStatusChangeSchema,
   updateDraftSchema,
 } from '../validation'
 
@@ -23,6 +27,18 @@ export async function createOrganizationAction(formData: FormData) {
   const result = await admin.createOrganization(viewer, parsed.data)
   revalidatePath('/admin/clients')
   return { ok: true as const, ...result }
+}
+
+export async function updateOrganizationNotesAction(formData: FormData) {
+  const viewer = await requireAdmin()
+  const parsed = safeParseForm(organizationNotesSchema, {
+    organizationId: formData.get('organizationId'),
+    notes: formData.get('notes') ?? '',
+  })
+  if (!parsed.ok) return parsed
+  await admin.updateOrganizationNotes(viewer, parsed.data)
+  revalidatePath(`/admin/clients/${parsed.data.organizationId}`)
+  return { ok: true as const }
 }
 
 export async function inviteUserAction(formData: FormData) {
@@ -152,6 +168,77 @@ export async function deleteActionItemAction(formData: FormData) {
   const id = String(formData.get('id') || '')
   await admin.deleteActionItem(viewer, id)
   revalidatePath(`/admin/projects/${projectId}`)
+  return { ok: true as const }
+}
+
+export async function updateScopeBriefAction(formData: FormData) {
+  const viewer = await requireAdmin()
+  const parsed = safeParseForm(scopeBriefSchema, {
+    projectId: formData.get('projectId'),
+    scopeBrief: formData.get('scopeBrief') ?? '',
+  })
+  if (!parsed.ok) return parsed
+  await admin.updateScopeBrief(viewer, parsed.data)
+  revalidatePath(`/admin/projects/${parsed.data.projectId}`)
+  revalidatePath(`/p/${parsed.data.projectId}`)
+  return { ok: true as const }
+}
+
+export async function upsertScopeItemAction(formData: FormData) {
+  const viewer = await requireAdmin()
+  const parsed = safeParseForm(scopeItemSchema, {
+    id: formData.get('id') || undefined,
+    projectId: formData.get('projectId'),
+    area: formData.get('area') || null,
+    title: formData.get('title'),
+    detail: formData.get('detail') || null,
+    status: formData.get('status'),
+    position: formData.get('position')
+      ? Number(formData.get('position'))
+      : undefined,
+  })
+  if (!parsed.ok) return parsed
+  const result = await admin.upsertScopeItem(viewer, parsed.data)
+  revalidatePath(`/admin/projects/${parsed.data.projectId}`)
+  revalidatePath(`/p/${parsed.data.projectId}`)
+  return { ok: true as const, ...result }
+}
+
+export async function setScopeItemStatusAction(formData: FormData) {
+  const viewer = await requireAdmin()
+  const parsed = safeParseForm(scopeStatusChangeSchema, {
+    id: formData.get('id'),
+    projectId: formData.get('projectId'),
+    status: formData.get('status'),
+  })
+  if (!parsed.ok) return parsed
+  await admin.setScopeItemStatus(viewer, {
+    id: parsed.data.id,
+    status: parsed.data.status,
+  })
+  revalidatePath(`/admin/projects/${parsed.data.projectId}`)
+  revalidatePath(`/p/${parsed.data.projectId}`)
+  return { ok: true as const }
+}
+
+export async function deleteScopeItemAction(formData: FormData) {
+  const viewer = await requireAdmin()
+  const projectId = String(formData.get('projectId') || '')
+  const id = String(formData.get('id') || '')
+  await admin.deleteScopeItem(viewer, id)
+  revalidatePath(`/admin/projects/${projectId}`)
+  revalidatePath(`/p/${projectId}`)
+  return { ok: true as const }
+}
+
+export async function reorderScopeItemAction(formData: FormData) {
+  const viewer = await requireAdmin()
+  const projectId = String(formData.get('projectId') || '')
+  const scopeItemId = String(formData.get('scopeItemId') || '')
+  const direction = String(formData.get('direction') || 'up') as 'up' | 'down'
+  await admin.reorderScopeItems(viewer, { projectId, scopeItemId, direction })
+  revalidatePath(`/admin/projects/${projectId}`)
+  revalidatePath(`/p/${projectId}`)
   return { ok: true as const }
 }
 

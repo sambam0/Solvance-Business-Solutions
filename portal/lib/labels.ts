@@ -25,25 +25,38 @@ export const MEASURE_LABELS = {
   training: 'Training',
 } as const
 
-export const TICKET_TYPE_LABELS_CLIENT = {
+export const SCOPE_STATUS_LABELS = {
+  planned: 'Planned',
+  building: 'Building',
+  done: 'Done',
+} as const
+
+export type ScopeStatus = keyof typeof SCOPE_STATUS_LABELS
+
+/** Shared type names — same words on both sides. */
+export const TICKET_TYPE_LABELS = {
   question: 'Question',
   request: 'Change request',
-  bug: 'Something is broken',
+  bug: 'Bug',
 } as const
 
-export const TICKET_STATUS_LABELS_CLIENT = {
-  open: 'Received',
-  in_progress: 'In progress',
-  waiting_on_client: 'Needs your reply',
-  done: 'Resolved',
-} as const
-
-export const TICKET_STATUS_LABELS_ADMIN = {
+/** Shared status vocabulary. Audience nuance only on waiting_on_client. */
+export const TICKET_STATUS_LABELS = {
   open: 'Open',
   in_progress: 'In progress',
   waiting_on_client: 'Waiting on client',
-  done: 'Done',
+  done: 'Resolved',
 } as const
+
+export const TICKET_STATUS_LABELS_CLIENT = {
+  ...TICKET_STATUS_LABELS,
+  waiting_on_client: 'Needs your reply',
+} as const
+
+export const TICKET_STATUS_LABELS_ADMIN = TICKET_STATUS_LABELS
+
+/** @deprecated use TICKET_TYPE_LABELS */
+export const TICKET_TYPE_LABELS_CLIENT = TICKET_TYPE_LABELS
 
 export function safeReturnPath(next?: string | null) {
   if (!next) return '/'

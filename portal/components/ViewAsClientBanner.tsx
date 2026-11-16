@@ -9,14 +9,18 @@ export default function ViewAsClientBanner({
 }) {
   return (
     <div className="banner">
-      <div className="wrap-narrow row" style={{ justifyContent: 'space-between' }}>
-        <span>
-          Client view of {organizationName}. Drafts and internal notes are hidden.
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <span className="ink-2">
+          Client view of <strong>{organizationName}</strong>. Drafts and internal notes stay hidden.
         </span>
         {projectId ? (
-          <Link href={`/admin/projects/${projectId}`}>Back to editor</Link>
+          <Link className="link-quiet" href={`/admin/projects/${projectId}`}>
+            Back to editor
+          </Link>
         ) : (
-          <Link href="/admin">Back to admin</Link>
+          <Link className="link-quiet" href="/admin">
+            Back to admin
+          </Link>
         )}
       </div>
     </div>

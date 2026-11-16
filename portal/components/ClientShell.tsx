@@ -20,7 +20,7 @@ export default function ClientShell({
             <span>Solvance</span>
           </Link>
           <div className="shell-nav">
-            <span className="muted" style={{ fontSize: 14 }}>
+            <span className="shell-org" title={organizationName || viewer.name}>
               {organizationName || viewer.name}
             </span>
             <SignOutButton />

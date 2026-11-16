@@ -21,6 +21,11 @@ export const organizationSchema = z.object({
   name: title,
 })
 
+export const organizationNotesSchema = z.object({
+  organizationId: z.string().uuid(),
+  notes: z.string().max(8_000),
+})
+
 export const inviteSchema = z.object({
   organizationId: z.string().uuid(),
   name: title,
@@ -58,6 +63,27 @@ export const actionItemSchema = z.object({
   title: title,
   detail: z.string().trim().max(2000).nullable().optional(),
   done: z.boolean().optional(),
+})
+
+export const scopeBriefSchema = z.object({
+  projectId: z.string().uuid(),
+  scopeBrief: z.string().max(12_000),
+})
+
+export const scopeItemSchema = z.object({
+  id: z.string().uuid().optional(),
+  projectId: z.string().uuid(),
+  area: z.string().trim().max(80).nullable().optional(),
+  title: title,
+  detail: z.string().trim().max(2000).nullable().optional(),
+  status: z.enum(['planned', 'building', 'done']),
+  position: z.number().int().optional(),
+})
+
+export const scopeStatusChangeSchema = z.object({
+  id: z.string().uuid(),
+  projectId: z.string().uuid(),
+  status: z.enum(['planned', 'building', 'done']),
 })
 
 export const updateDraftSchema = z.object({

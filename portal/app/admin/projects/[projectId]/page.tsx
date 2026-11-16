@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ActionForm, { FieldError } from '@/components/ActionForm'
 import LocalTime from '@/components/LocalTime'
+import ProjectFiles from '@/components/ProjectFiles'
+import ScopeEditor from '@/components/ScopeEditor'
 import StatusPill from '@/components/StatusPill'
 import {
   archiveProjectAction,
@@ -14,10 +16,18 @@ import {
 } from '@/lib/actions/admin'
 import { requireAdmin } from '@/lib/auth/viewer'
 import { getAdminProject, getOrganizationUsers } from '@/lib/data/admin'
+import { listProjectFiles } from '@/lib/data/files'
 import { MEASURE_LABELS, STAGE_LABELS, STAGE_ORDER } from '@/lib/labels'
-import { ageLabel, ticketStatusLabelAdmin, ticketTone, ticketTypeLabel } from '@/lib/ui'
+import {
+  ageLabel,
+  ticketStatusLabelAdmin,
+  ticketTone,
+  ticketTypeLabel,
+} from '@/lib/ui'
 import StatusLineField from './StatusLineField'
 import UpdateEditor from './UpdateEditor'
+
+export const instant = false
 
 const MILESTONE_STATUS = [
   ['upcoming', 'Upcoming'],
@@ -32,10 +42,21 @@ export default async function AdminProjectPage({
 }) {
   const { projectId } = await params
   const viewer = await requireAdmin()
-  const data = await getAdminProject(viewer, projectId)
-  if (!data) notFound()
+  const [data, files] = await Promise.all([
+    getAdminProject(viewer, projectId),
+    listProjectFiles(viewer, projectId),
+  ])
+  if (!data || !files) notFound()
 
-  const { project, organizationName, milestones, actionItems, updates, tickets } = data
+  const {
+    project,
+    organizationName,
+    milestones,
+    actionItems,
+    scopeItems,
+    updates,
+    tickets,
+  } = data
   const orgUsers = await getOrganizationUsers(viewer, project.organizationId)
   const recipientCount = orgUsers.length
 
@@ -56,7 +77,7 @@ export default async function AdminProjectPage({
       </div>
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <h1>{project.name}</h1>
-        {archived ? <span className="pill mute">Archived</span> : null}
+        {archived ? <span className="status mute">Archived</span> : null}
       </div>
 
       {/* Details */}
@@ -141,6 +162,15 @@ export default async function AdminProjectPage({
         </ActionForm>
       </section>
 
+      {/* Scope — shared deliverables board */}
+      <section>
+        <ScopeEditor
+          projectId={project.id}
+          brief={project.scopeBrief ?? ''}
+          items={scopeItems}
+        />
+      </section>
+
       {/* Updates */}
       <section className="stack-sm">
         <h2>Updates</h2>
@@ -159,7 +189,7 @@ export default async function AdminProjectPage({
             {drafts.map((u) => (
               <details key={u.id} className="panel">
                 <summary style={{ cursor: 'pointer', fontWeight: 500 }}>
-                  {u.title} <span className="pill mute">Draft</span>
+                  {u.title} <span className="status mute">Draft</span>
                 </summary>
                 <div style={{ paddingTop: 'var(--sp-sm)' }}>
                   <UpdateEditor
@@ -414,32 +444,37 @@ export default async function AdminProjectPage({
         </div>
       </section>
 
+      <section className="stack-sm">
+        <ProjectFiles
+          projectId={project.id}
+          files={files}
+          canDeleteAny
+          viewerId={viewer.id}
+        />
+      </section>
+
       {/* Tickets */}
       <section className="stack-sm">
         <div className="row">
           <h2>Tickets</h2>
           {tickets.needsReplyCount > 0 ? (
-            <span className="pill blue">{tickets.needsReplyCount} need your reply</span>
+            <span className="status blue">{tickets.needsReplyCount} need you</span>
           ) : null}
         </div>
         {tickets.items.length === 0 ? (
           <p className="ink-2">No tickets for this project.</p>
         ) : (
-          <div className="surface">
+          <div className="list">
             {tickets.items.map((t) => (
               <Link key={t.id} href={`/admin/tickets/${t.id}`} className="list-row">
-                <strong>{t.title}</strong>
-                <div className="row" style={{ flexShrink: 0 }}>
+                <span className="list-row-title">{t.title}</span>
+                <div className="list-row-meta">
                   <StatusPill
                     label={ticketStatusLabelAdmin(t.status)}
                     tone={ticketTone(t.status)}
                   />
-                  <span className="mono muted" style={{ fontSize: 12 }}>
-                    {ticketTypeLabel(t.type)}
-                  </span>
-                  <span className="mono muted" style={{ fontSize: 12 }}>
-                    {ageLabel(t.lastMessageAt)}
-                  </span>
+                  <span>{ticketTypeLabel(t.type)}</span>
+                  <span>{ageLabel(t.lastMessageAt)}</span>
                 </div>
               </Link>
             ))}

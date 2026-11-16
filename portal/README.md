@@ -16,7 +16,11 @@ npm run seed:demo   # refuse to run in production
 npm run dev
 ```
 
-Open [http://localhost:3000/login](http://localhost:3000/login). Without `RESEND_API_KEY`, magic links print to the server console.
+Open [http://localhost:3000/login](http://localhost:3000/login). On localhost you get one-click **Dev only** buttons (admin + demo clients) so you can skip magic links. Without `RESEND_API_KEY`, real magic links still print to the server console.
+
+**Documents:** uploads work locally under `portal/.data/files`. Set `BLOB_READ_WRITE_TOKEN` to use Vercel Blob in production.
+
+**CRM:** Admin → Clients is the ops roster (contacts, private notes, activity, waiting-on-them counts).
 
 ## Scripts
 

@@ -7,6 +7,8 @@ import * as authSchema from '../db/auth-schema'
 import { env } from '../env'
 import { sendEmail } from '../email/send'
 import { inviteEmail, signInEmail } from '../email/templates'
+import { isDevLoginEnabled } from './dev'
+import { devLoginPlugin } from './dev-plugin'
 
 function toConfirmUrl(verificationUrl: string) {
   const encoded = encodeURIComponent(verificationUrl)
@@ -72,6 +74,7 @@ export const auth = betterAuth({
         })
       },
     }),
+    ...(isDevLoginEnabled() ? [devLoginPlugin()] : []),
   ],
 })
 

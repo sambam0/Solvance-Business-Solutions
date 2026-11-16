@@ -1,7 +1,7 @@
 'use client'
 
-import { useReducedMotion } from 'framer-motion'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import Link from 'next/link'
 import {
   type CSSProperties,
   type MouseEvent,
@@ -15,14 +15,19 @@ type Props = {
   style?: CSSProperties
   hoverY?: number
   href?: string
+  /** Set true to skip surface border/bg when wrapping an existing styled surface like .lead */
+  bare?: boolean
 }
+
+const MotionLink = motion.create(Link)
 
 export default function SpringCard({
   children,
   className = '',
   style,
-  hoverY = -4,
+  hoverY = -2,
   href,
+  bare = false,
 }: Props) {
   const cardRef = useRef<HTMLDivElement | HTMLAnchorElement>(null)
   const reduceMotion = useReducedMotion()
@@ -35,23 +40,26 @@ export default function SpringCard({
     card.style.setProperty('--glow-y', `${((e.clientY - r.top) / r.height) * 100}%`)
   }
 
-  const classes = `surface ${className}`.trim()
+  const classes = bare ? className.trim() : `surface ${className}`.trim()
+
+  // Apple §4: Critically damped spring (bounce: 0, duration: 0.36) — graceful, never wobbly
   const motionProps = {
     ref: cardRef as never,
     className: classes,
     style,
     onMouseMove: handleMouseMove,
-    whileHover: reduceMotion
+    whileHover: reduceMotion || hoverY === 0
       ? undefined
       : { y: hoverY, boxShadow: '0 0 0 1px var(--line-2), var(--shadow-lg)' },
-    transition: { type: 'spring' as const, stiffness: 300, damping: 22 },
+    whileTap: reduceMotion || !href ? undefined : { scale: 0.988 },
+    transition: { type: 'spring' as const, bounce: 0, duration: 0.36 },
   }
 
   if (href) {
     return (
-      <motion.a href={href} {...motionProps}>
+      <MotionLink href={href} {...motionProps}>
         {children}
-      </motion.a>
+      </MotionLink>
     )
   }
 

@@ -5,37 +5,67 @@ import { createOrganizationAction } from '@/lib/actions/admin'
 import { requireAdmin } from '@/lib/auth/viewer'
 import { listOrganizations } from '@/lib/data/admin'
 
+export const instant = false
+
 export default async function ClientsPage() {
   const viewer = await requireAdmin()
   const organizations = await listOrganizations(viewer)
 
   return (
-    <div className="stack">
-      <h1>Clients</h1>
+    <div className="board">
+      <header className="page-header">
+        <h1>Clients</h1>
+        <p>Contacts, notes, and what is active across engagements.</p>
+      </header>
 
       {organizations.length === 0 ? (
-        <p className="ink-2">No clients yet. Add the first one below.</p>
+        <p className="empty">No clients yet. Add the first one below.</p>
       ) : (
-        <div className="surface">
+        <div className="list">
           {organizations.map((org) => (
             <Link key={org.id} href={`/admin/clients/${org.id}`} className="list-row">
-              <strong>{org.name}</strong>
-              <div className="row mono muted" style={{ fontSize: 12 }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="list-row-title">{org.name}</div>
+                <div className="list-row-sub">
+                  {org.primaryContactName
+                    ? `${org.primaryContactName} · ${org.primaryContactEmail}`
+                    : 'No contacts yet'}
+                  {org.hasNotes ? ' · Notes' : ''}
+                </div>
+              </div>
+              <div className="list-row-meta-stack">
                 <span>
                   {org.projectCount} {org.projectCount === 1 ? 'project' : 'projects'}
+                  {org.openTicketCount > 0
+                    ? ` · ${org.openTicketCount} open`
+                    : ''}
                 </span>
+                {org.waitingOnClientCount > 0 ? (
+                  <span className="status blue">
+                    {org.waitingOnClientCount} waiting on them
+                  </span>
+                ) : (
+                  <span>Clear with them</span>
+                )}
                 <span>
-                  {org.userCount} {org.userCount === 1 ? 'user' : 'users'}
+                  {org.lastActivityAt ? (
+                    <>
+                      Active <LocalTime value={org.lastActivityAt} dateOnly />
+                    </>
+                  ) : (
+                    'No activity yet'
+                  )}
                 </span>
-                <LocalTime value={org.createdAt} dateOnly />
               </div>
             </Link>
           ))}
         </div>
       )}
 
-      <section className="stack-sm" style={{ maxWidth: 480 }}>
-        <h2>New client</h2>
+      <section className="stack-sm" style={{ maxWidth: 440 }}>
+        <div className="section-head">
+          <h2>New client</h2>
+        </div>
         <div className="panel">
           <ActionForm
             action={createOrganizationAction}

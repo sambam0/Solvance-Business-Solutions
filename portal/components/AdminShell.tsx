@@ -1,13 +1,7 @@
 import Link from 'next/link'
-import SignOutButton from './SignOutButton'
+import AdminNav from './AdminNav'
 
-export default function AdminShell({
-  children,
-  active,
-}: {
-  children: React.ReactNode
-  active?: 'inbox' | 'clients'
-}) {
+export default function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <header className="shell-top">
@@ -16,18 +10,7 @@ export default function AdminShell({
             <span className="mk" />
             <span>Solvance</span>
           </Link>
-          <nav className="shell-nav" aria-label="Admin">
-            <Link href="/admin" data-active={active === 'inbox' ? 'true' : 'false'}>
-              Inbox
-            </Link>
-            <Link
-              href="/admin/clients"
-              data-active={active === 'clients' ? 'true' : 'false'}
-            >
-              Clients
-            </Link>
-            <SignOutButton />
-          </nav>
+          <AdminNav />
         </div>
       </header>
       <main className="page">

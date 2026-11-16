@@ -37,6 +37,13 @@ export const milestoneStatusEnum = pgEnum('milestone_status', [
   'done',
 ])
 
+/** Shared deliverable status — visible to admin and client. */
+export const scopeItemStatusEnum = pgEnum('scope_item_status', [
+  'planned',
+  'building',
+  'done',
+])
+
 export const ticketTypeEnum = pgEnum('ticket_type', [
   'question',
   'request',
@@ -63,6 +70,8 @@ export const projects = pgTable(
     measure: measureEnum('measure').notNull(),
     stage: projectStageEnum('stage').default('discovery').notNull(),
     statusLine: text('status_line').default('').notNull(),
+    /** Shared engagement brief — visible to client and admin. */
+    scopeBrief: text('scope_brief').default('').notNull(),
     previewUrl: text('preview_url'),
     targetDate: date('target_date'),
     archivedAt: timestamp('archived_at', { withTimezone: true }),
@@ -96,6 +105,27 @@ export const actionItems = pgTable('action_items', {
   doneAt: timestamp('done_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 })
+
+/** Shared scope / deliverables — the agreed “what we are making.” */
+export const scopeItems = pgTable(
+  'scope_items',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    projectId: uuid('project_id')
+      .notNull()
+      .references(() => projects.id, { onDelete: 'cascade' }),
+    /** Optional workstream / part of the build (e.g. "Website", "Booking flow", "Admin"). */
+    area: text('area'),
+    title: text('title').notNull(),
+    detail: text('detail'),
+    status: scopeItemStatusEnum('status').default('planned').notNull(),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    position: integer('position').notNull().default(0),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('scope_items_project_id_idx').on(table.projectId)],
+)
 
 export const updates = pgTable(
   'updates',
@@ -163,9 +193,32 @@ export const ticketMessages = pgTable(
   ],
 )
 
+/** Shared project documents — visible to admin and that project's clients. */
+export const projectFiles = pgTable(
+  'project_files',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    projectId: uuid('project_id')
+      .notNull()
+      .references(() => projects.id, { onDelete: 'cascade' }),
+    uploadedBy: text('uploaded_by')
+      .notNull()
+      .references(() => user.id, { onDelete: 'restrict' }),
+    fileName: text('file_name').notNull(),
+    contentType: text('content_type').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    storageDriver: text('storage_driver').notNull(), // 'blob' | 'local'
+    storageKey: text('storage_key').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('project_files_project_id_idx').on(table.projectId)],
+)
+
 export type Project = typeof projects.$inferSelect
 export type Milestone = typeof milestones.$inferSelect
 export type ActionItem = typeof actionItems.$inferSelect
+export type ScopeItem = typeof scopeItems.$inferSelect
 export type Update = typeof updates.$inferSelect
 export type Ticket = typeof tickets.$inferSelect
 export type TicketMessage = typeof ticketMessages.$inferSelect
+export type ProjectFile = typeof projectFiles.$inferSelect

@@ -6,6 +6,7 @@ import {
   milestones,
   organizations,
   projects,
+  scopeItems,
   ticketMessages,
   tickets,
   updates,
@@ -114,6 +115,110 @@ async function main() {
           detail: 'SVG preferred.',
         },
       ])
+    }
+
+    const [projectRow] = await db.select().from(projects).where(eq(projects.id, projectId)).limit(1)
+    if (projectRow && !projectRow.scopeBrief?.trim()) {
+      await db
+        .update(projects)
+        .set({
+          scopeBrief:
+            stageIndex === 1
+              ? 'A conversion-first marketing site for Harbor Dental: homepage, services, about, and contact — designed to book consultations.'
+              : 'An internal ops app for Northside Movers: booking intake, job board, and admin tools the team owns.',
+        })
+        .where(eq(projects.id, projectId))
+    }
+
+    const existingScope = await db.select().from(scopeItems).where(eq(scopeItems.projectId, projectId))
+    const hasRichSeed = existingScope.some((s) => Boolean(s.area))
+    if (existingScope.length === 0 || !hasRichSeed) {
+      if (existingScope.length > 0) {
+        await db.delete(scopeItems).where(eq(scopeItems.projectId, projectId))
+      }
+      const doneDate = new Date(Date.now() - 1000 * 60 * 60 * 24 * 4)
+      const harborScope = [
+        {
+          area: 'Foundation',
+          title: 'Brand direction & site map',
+          detail: 'Palette, typography, and page structure approved.',
+          status: 'done' as const,
+          completedAt: doneDate,
+          position: 0,
+        },
+        {
+          area: 'Website',
+          title: 'Homepage with booking CTA',
+          detail: 'Hero, trust proof, services preview, and consultation path.',
+          status: 'building' as const,
+          completedAt: null,
+          position: 1,
+        },
+        {
+          area: 'Website',
+          title: 'Services pages',
+          detail: 'Core treatments with outcomes-first copy.',
+          status: 'building' as const,
+          completedAt: null,
+          position: 2,
+        },
+        {
+          area: 'Intake',
+          title: 'Consultation request form + routing',
+          detail: 'Notifies front desk immediately on submission.',
+          status: 'planned' as const,
+          completedAt: null,
+          position: 3,
+        },
+        {
+          area: 'Launch',
+          title: 'Mobile QA & domain cutover',
+          detail: 'Responsive pass, redirects, and live check.',
+          status: 'planned' as const,
+          completedAt: null,
+          position: 4,
+        },
+      ]
+      const northScope = [
+        {
+          area: 'Data',
+          title: 'Jobs & customer schema',
+          detail: 'Replaced the three shared spreadsheets.',
+          status: 'done' as const,
+          completedAt: doneDate,
+          position: 0,
+        },
+        {
+          area: 'Booking',
+          title: 'Booking intake flow',
+          detail: 'Capture move details, stairs, and truck size.',
+          status: 'building' as const,
+          completedAt: null,
+          position: 1,
+        },
+        {
+          area: 'Crew app',
+          title: 'Daily job board for crews',
+          detail: 'Phone-friendly day view of assigned moves.',
+          status: 'building' as const,
+          completedAt: null,
+          position: 2,
+        },
+        {
+          area: 'Admin',
+          title: 'Dispatch & status controls',
+          detail: 'Assign crews, update status, customer notes.',
+          status: 'planned' as const,
+          completedAt: null,
+          position: 3,
+        },
+      ]
+      await db.insert(scopeItems).values(
+        (stageIndex === 1 ? harborScope : northScope).map((item) => ({
+          projectId,
+          ...item,
+        })),
+      )
     }
 
     const existingUpdates = await db.select().from(updates).where(eq(updates.projectId, projectId))
