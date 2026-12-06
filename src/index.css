@@ -4210,6 +4210,10 @@ main > section {
   display: block;
 }
 
+.hero-centered .hero-line:not(:last-child) {
+  white-space: nowrap;
+}
+
 .hero-word {
   display: inline-block;
 }
@@ -5388,6 +5392,10 @@ nav.top .nav-home-btn {
   .nav-cta .btn .arrow,
   .hero-pill-tail {
     display: none;
+  }
+
+  .hero-centered h1 {
+    font-size: clamp(21px, 7vw, 34px);
   }
 
   .mobile-nav {
