@@ -9,11 +9,11 @@
 
 ### PRIMARY ✦
 ```
-Line 1: Cut costs, grow revenue.    [24 chars]
-Line 2: Take [your hours back].     [21 chars — gradient: "your hours back." = 16 chars]
-Total: 45 chars
+Line 1: We find a bottleneck.
+Line 2: Then we build a system
+Line 3: to help businesses [make more money.]
 ```
-> Render: `Take` plain, then `your hours back.` in gradient.
+> Render: `make more money.` in gradient. The lede still carries the measures and the range.
 
 ### Alt A
 ```

@@ -20,8 +20,9 @@ const word = {
 }
 
 const LINES = [
-  ['Cut', 'costs,', 'grow', 'revenue.'],
-  ['Take'],
+  ['We', 'find', 'a', 'bottleneck.'],
+  ['Then', 'we', 'build', 'a', 'system'],
+  ['to', 'help', 'businesses'],
 ]
 
 const spring = { stiffness: 150, damping: 24, mass: 0.6 }
@@ -74,7 +75,7 @@ export default function Hero() {
           variants={headline}
           initial="hidden"
           animate="show"
-          aria-label="Cut costs, grow revenue. Take your hours back."
+          aria-label="We find a bottleneck. Then we build a system to help businesses make more money."
         >
           {LINES.map((line, i) => (
             <span className="hero-line" key={i} aria-hidden="true">
@@ -84,7 +85,7 @@ export default function Hero() {
                 </Fragment>
               ))}
               {i === LINES.length - 1 && (
-                <motion.span className="hero-word grad" variants={word}>your hours back.</motion.span>
+                <motion.span className="hero-word grad" variants={word}>make more money.</motion.span>
               )}
             </span>
           ))}
