@@ -20,8 +20,8 @@ const word = {
 }
 
 const LINES = [
-  ['We', 'find', 'the', 'bottleneck.'],
-  ['Then', 'we', 'build', 'the', 'system'],
+  ['We', 'find', 'the', 'bottleneck,'],
+  ['then', 'we', 'build', 'the', 'systems'],
   ['to', 'help', 'businesses'],
 ]
 
@@ -75,7 +75,7 @@ export default function Hero() {
           variants={headline}
           initial="hidden"
           animate="show"
-          aria-label="We find the bottleneck. Then we build the system to help businesses increase revenue."
+          aria-label="We find the bottleneck, then we build the systems to help businesses increase revenue."
         >
           {LINES.map((line, i) => (
             <span className="hero-line" key={i} aria-hidden="true">
