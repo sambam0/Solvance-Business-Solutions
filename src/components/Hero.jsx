@@ -20,8 +20,8 @@ const word = {
 }
 
 const LINES = [
-  ['We', 'find', 'the', 'bottleneck,'],
-  ['then'],
+  ['Cut', 'costs,', 'grow', 'revenue.'],
+  ['Take'],
 ]
 
 const spring = { stiffness: 150, damping: 24, mass: 0.6 }
@@ -67,31 +67,31 @@ export default function Hero() {
 
       <div className="wrap hero-center">
         <motion.span className="section-pill hero-pill" {...rise(0)}>
-          <span className="dot" /> Problem-first systems<span className="hero-pill-tail"> for established businesses</span>
+          <span className="dot" /> Find the bottleneck. Build the fix.
         </motion.span>
 
         <motion.h1
           variants={headline}
           initial="hidden"
           animate="show"
-          aria-label="We find the bottleneck, then build the fix."
+          aria-label="Cut costs, grow revenue. Take your hours back."
         >
           {LINES.map((line, i) => (
             <span className="hero-line" key={i} aria-hidden="true">
-              {line.map((w) => (
-                <Fragment key={w}>
+              {line.map((w, j) => (
+                <Fragment key={j}>
                   <motion.span className="hero-word" variants={word}>{w}</motion.span>{' '}
                 </Fragment>
               ))}
               {i === LINES.length - 1 && (
-                <motion.span className="hero-word grad" variants={word}>build the fix.</motion.span>
+                <motion.span className="hero-word grad" variants={word}>your hours back.</motion.span>
               )}
             </span>
           ))}
         </motion.h1>
 
         <motion.p className="lede hero-lede" {...rise(0.55)}>
-          A website, custom software, an AI system, or training&nbsp;— whichever removes it. You own what we build.
+          We identify what&apos;s costing the business money and hours, then build the system that fixes it and increases revenue. Website, software, AI, or training. From a single workflow to the system the whole business runs on.
         </motion.p>
 
         <motion.div className="ctas hero-ctas" {...rise(0.65)}>
@@ -104,7 +104,7 @@ export default function Hero() {
           </a>
         </motion.div>
         <motion.p className="hero-reassure" {...rise(0.72)}>
-          A few short questions. The call is free.
+          No commitment. The call is free.
         </motion.p>
       </div>
     </section>

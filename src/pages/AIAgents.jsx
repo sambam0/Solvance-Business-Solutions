@@ -56,15 +56,15 @@ const HANDOFF_STEPS = [
 ]
 
 const NODE_LEGEND = [
-  { id: 'hub',   color: '#3B9EFF', label: 'Mesh Hub',     desc: 'VPN routing & secure tunnels' },
-  { id: 'cloud', color: '#9D6FFF', label: 'Cloud Node',   desc: 'Always-on intake & ops agents' },
-  { id: 'local', color: '#34D399', label: 'Private Node', desc: 'Local AI & proprietary data' },
+  { id: 'hub',   color: '#0a84ff', label: 'Mesh Hub',     desc: 'VPN routing & secure tunnels' },
+  { id: 'cloud', color: '#34c759', label: 'Cloud Node',   desc: 'Always-on intake & ops agents' },
+  { id: 'local', color: '#34c759', label: 'Private Node', desc: 'Local AI & proprietary data' },
 ]
 
 const useCases = [
   {
     industry: 'Professional Services',
-    color: '#9D6FFF',
+    color: '#34c759',
     title: 'Expert Witness Management',
     solution: '5 AI agents managing expert matching, intake, and follow-up — split across local and cloud nodes.',
     metric: '3× faster placement',
@@ -72,7 +72,7 @@ const useCases = [
   },
   {
     industry: 'E-commerce',
-    color: '#34D399',
+    color: '#34c759',
     title: 'Operations Automation',
     solution: 'Automated inventory alerts, supplier comms, and order reconciliation running 24/7.',
     metric: '80% ops time saved',
@@ -80,7 +80,7 @@ const useCases = [
   },
   {
     industry: 'Tech / SaaS',
-    color: '#3B9EFF',
+    color: '#0a84ff',
     title: 'Customer Success Agents',
     solution: 'AI agents handling onboarding sequences, health scoring, and churn signal detection.',
     metric: '4× retention lift',
@@ -198,25 +198,25 @@ export default function AIAgents() {
 
           <div className="hero-topo" aria-hidden="true">
             <svg viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="160" y1="44" x2="68" y2="196" stroke="#3B9EFF" strokeWidth="1" strokeDasharray="4 7" opacity="0.5" />
-              <line x1="160" y1="44" x2="252" y2="196" stroke="#9D6FFF" strokeWidth="1" strokeDasharray="4 7" opacity="0.5" />
-              <line x1="68" y1="196" x2="252" y2="196" stroke="#34D399" strokeWidth="1" strokeDasharray="4 7" opacity="0.5" />
-              <circle cx="160" cy="44" r="16" fill="#0F1E36" />
-              <circle cx="160" cy="44" r="16" stroke="#3B9EFF" strokeWidth="1.5" />
-              <circle cx="68" cy="196" r="16" fill="#1A1030" />
-              <circle cx="68" cy="196" r="16" stroke="#9D6FFF" strokeWidth="1.5" />
-              <circle cx="252" cy="196" r="16" fill="#0A1A12" />
-              <circle cx="252" cy="196" r="16" stroke="#34D399" strokeWidth="1.5" />
-              <text x="160" y="28" textAnchor="middle" fill="#3B9EFF" fontSize="9" fontFamily="monospace" opacity="0.8">HUB</text>
-              <text x="68" y="226" textAnchor="middle" fill="#9D6FFF" fontSize="9" fontFamily="monospace" opacity="0.8">CLOUD</text>
-              <text x="252" y="226" textAnchor="middle" fill="#34D399" fontSize="9" fontFamily="monospace" opacity="0.8">LOCAL</text>
-              <circle className="topo-traveler" r="3" fill="#3B9EFF">
+              <line x1="160" y1="44" x2="68" y2="196" stroke="#0a84ff" strokeWidth="1" strokeDasharray="4 7" opacity="0.5" />
+              <line x1="160" y1="44" x2="252" y2="196" stroke="#34c759" strokeWidth="1" strokeDasharray="4 7" opacity="0.5" />
+              <line x1="68" y1="196" x2="252" y2="196" stroke="#34c759" strokeWidth="1" strokeDasharray="4 7" opacity="0.5" />
+              <circle cx="160" cy="44" r="16" fill="#eef5ff" />
+              <circle cx="160" cy="44" r="16" stroke="#0a84ff" strokeWidth="1.5" />
+              <circle cx="68" cy="196" r="16" fill="#ecf9f1" />
+              <circle cx="68" cy="196" r="16" stroke="#34c759" strokeWidth="1.5" />
+              <circle cx="252" cy="196" r="16" fill="#ecf9f1" />
+              <circle cx="252" cy="196" r="16" stroke="#34c759" strokeWidth="1.5" />
+              <text x="160" y="28" textAnchor="middle" fill="#0a84ff" fontSize="9" fontFamily="monospace" opacity="0.8">HUB</text>
+              <text x="68" y="226" textAnchor="middle" fill="#34c759" fontSize="9" fontFamily="monospace" opacity="0.8">CLOUD</text>
+              <text x="252" y="226" textAnchor="middle" fill="#34c759" fontSize="9" fontFamily="monospace" opacity="0.8">LOCAL</text>
+              <circle className="topo-traveler" r="3" fill="#0a84ff">
                 <animateMotion dur="3s" repeatCount="indefinite" path="M160,44 L68,196" />
               </circle>
-              <circle className="topo-traveler" r="3" fill="#9D6FFF">
+              <circle className="topo-traveler" r="3" fill="#34c759">
                 <animateMotion dur="4.2s" repeatCount="indefinite" begin="1.4s" path="M160,44 L252,196" />
               </circle>
-              <circle className="topo-traveler" r="3" fill="#34D399">
+              <circle className="topo-traveler" r="3" fill="#34c759">
                 <animateMotion dur="3.6s" repeatCount="indefinite" begin="2.1s" path="M68,196 L252,196" />
               </circle>
             </svg>
@@ -246,25 +246,25 @@ export default function AIAgents() {
                 <p>Autonomous agents that run research, outreach, data processing, and customer support — 24/7, without manual oversight. Built on your data, your tools, your stack.</p>
                 <div className="cb-mini-mesh" aria-hidden="true">
                   <svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="130" y1="26" x2="50" y2="134" stroke="#3B9EFF" strokeWidth="1.5" opacity="0.35" strokeDasharray="3 5" />
-                    <line x1="130" y1="26" x2="210" y2="134" stroke="#9D6FFF" strokeWidth="1.5" opacity="0.35" strokeDasharray="3 5" />
-                    <line x1="50" y1="134" x2="210" y2="134" stroke="#34D399" strokeWidth="1.5" opacity="0.35" strokeDasharray="3 5" />
-                    <circle cx="130" cy="26" r="15" fill="#0F1E36" />
-                    <circle cx="130" cy="26" r="15" stroke="#3B9EFF" strokeWidth="1.5" />
-                    <text x="130" y="30" textAnchor="middle" fill="#3B9EFF" fontSize="8" fontFamily="monospace" fontWeight="600">HUB</text>
-                    <circle cx="50" cy="134" r="15" fill="#1A1030" />
-                    <circle cx="50" cy="134" r="15" stroke="#9D6FFF" strokeWidth="1.5" />
-                    <text x="50" y="138" textAnchor="middle" fill="#9D6FFF" fontSize="7" fontFamily="monospace" fontWeight="600">CLOUD</text>
-                    <circle cx="210" cy="134" r="15" fill="#0A1A12" />
-                    <circle cx="210" cy="134" r="15" stroke="#34D399" strokeWidth="1.5" />
-                    <text x="210" y="138" textAnchor="middle" fill="#34D399" fontSize="7" fontFamily="monospace" fontWeight="600">LOCAL</text>
-                    <circle className="mini-mesh-traveler" r="3" fill="#3B9EFF">
+                    <line x1="130" y1="26" x2="50" y2="134" stroke="#0a84ff" strokeWidth="1.5" opacity="0.35" strokeDasharray="3 5" />
+                    <line x1="130" y1="26" x2="210" y2="134" stroke="#34c759" strokeWidth="1.5" opacity="0.35" strokeDasharray="3 5" />
+                    <line x1="50" y1="134" x2="210" y2="134" stroke="#34c759" strokeWidth="1.5" opacity="0.35" strokeDasharray="3 5" />
+                    <circle cx="130" cy="26" r="15" fill="#eef5ff" />
+                    <circle cx="130" cy="26" r="15" stroke="#0a84ff" strokeWidth="1.5" />
+                    <text x="130" y="30" textAnchor="middle" fill="#0a84ff" fontSize="8" fontFamily="monospace" fontWeight="600">HUB</text>
+                    <circle cx="50" cy="134" r="15" fill="#ecf9f1" />
+                    <circle cx="50" cy="134" r="15" stroke="#34c759" strokeWidth="1.5" />
+                    <text x="50" y="138" textAnchor="middle" fill="#34c759" fontSize="7" fontFamily="monospace" fontWeight="600">CLOUD</text>
+                    <circle cx="210" cy="134" r="15" fill="#ecf9f1" />
+                    <circle cx="210" cy="134" r="15" stroke="#34c759" strokeWidth="1.5" />
+                    <text x="210" y="138" textAnchor="middle" fill="#34c759" fontSize="7" fontFamily="monospace" fontWeight="600">LOCAL</text>
+                    <circle className="mini-mesh-traveler" r="3" fill="#0a84ff">
                       <animateMotion dur="2.8s" repeatCount="indefinite" path="M130,26 L50,134" />
                     </circle>
-                    <circle className="mini-mesh-traveler" r="3" fill="#9D6FFF">
+                    <circle className="mini-mesh-traveler" r="3" fill="#34c759">
                       <animateMotion dur="3.3s" repeatCount="indefinite" begin="1.1s" path="M130,26 L210,134" />
                     </circle>
-                    <circle className="mini-mesh-traveler" r="3" fill="#34D399">
+                    <circle className="mini-mesh-traveler" r="3" fill="#34c759">
                       <animateMotion dur="2.5s" repeatCount="indefinite" begin="0.6s" path="M50,134 L210,134" />
                     </circle>
                   </svg>

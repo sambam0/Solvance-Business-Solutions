@@ -1,0 +1,27 @@
+/* A single native vertical stack at every width. SpringCard owns hover; its parent owns scroll scale. */
+#work .scroll-work-stack { position: relative; isolation: isolate; display: block; overflow: visible; margin: var(--sp-lg) 0 0; padding: 0; list-style: none; scroll-snap-type: none; }
+#work .scroll-work-stack .proof-item { display: block; position: sticky; top: var(--scroll-stack-top, 90px); padding-top: var(--scroll-stack-step, 8px); padding-bottom: var(--sp-sm); scroll-snap-align: none; }
+#work .proof-motion { transform-origin: top center; will-change: transform; }
+#work .scroll-work-stack .proof-panel { display: block; position: relative; overflow: hidden; height: var(--scroll-stack-height, auto); padding: 0; border-radius: var(--r-xl); }
+#work .proof-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-lg); padding: var(--sp-lg); min-height: 26rem; }
+#work .proof-name { font-size: clamp(1.875rem, 4.6vw, 3.75rem); }
+#work .proof-shade { position: absolute; inset: 0; z-index: 2; background: var(--ink); opacity: 0; pointer-events: none; }
+#work .proof-item:focus-within { z-index: 20 !important; }
+#work .proof-item:focus-within .proof-motion { transform: none !important; }
+#work .proof-item:focus-within .proof-shade { opacity: 0 !important; }
+#work [data-stack-static="true"] .proof-item { position: relative; top: auto; }
+#work [data-stack-static="true"] .proof-panel { height: auto; }
+@media (max-width: 1023px) {
+  #work .proof-content { grid-template-columns: minmax(0, 1fr); gap: var(--sp-md); padding: var(--sp-md); min-height: 0; }
+  #work .proof-summary { margin-bottom: var(--sp-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #work .proof-motion { transform: none !important; will-change: auto; }
+  #work .proof-shade { opacity: 0 !important; }
+}
+@media print {
+  #work .scroll-work-stack .proof-item { position: relative; top: auto; }
+  #work .proof-motion { transform: none !important; }
+  #work .proof-shade { display: none; }
+  #work .scroll-work-stack .proof-panel { height: auto; }
+}

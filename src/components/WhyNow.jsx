@@ -26,7 +26,7 @@ export default function WhyNow() {
           </FadeIn>
           <FadeIn delay={0.06}>
             <p className="why-now-p">
-              Modern tools made custom software, conversion sites, and AI systems faster to build than the old agency model. What used to take months of overhead, a small senior team now ships as a focused build.
+              Modern tools made websites, custom software, and AI systems faster to build than the old agency model. A small senior team now ships it, from a single workflow to the system the whole business runs on.
             </p>
             <p className="why-now-p">
               Most businesses haven&apos;t caught up. They pay for software that doesn&apos;t fit, then hire people to work around it. Some still run on spreadsheets.

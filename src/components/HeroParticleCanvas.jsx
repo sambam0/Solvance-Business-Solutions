@@ -25,16 +25,16 @@ export default function HeroParticleCanvas() {
     const BASE_SPEED_MAX = 0.3
     const PARTICLE_R_MIN = 1.2
     const PARTICLE_R_MAX = 2.8
-    const BASE_PARTICLE_ALPHA = 0.22
-    const BASE_LINE_ALPHA_MAX = 0.14
-    const CURSOR_PARTICLE_ALPHA = 0.55
-    const CURSOR_LINE_ALPHA = 0.20
-    const VIOLET_CHANCE = 0.1
+    const BASE_PARTICLE_ALPHA = 0.32
+    const BASE_LINE_ALPHA_MAX = 0.2
+    const CURSOR_PARTICLE_ALPHA = 0.65
+    const CURSOR_LINE_ALPHA = 0.28
+    const GREEN_CHANCE = 0.1
 
-    // Signal colors
-    const BLUE = { r: 59, g: 158, b: 255 }   // #3B9EFF
-    const VIOLET = { r: 157, g: 111, b: 255 } // #9D6FFF
-    const WHITE = { r: 255, g: 255, b: 255 }
+    // Signal colors — marketing light palette
+    const BLUE = { r: 10, g: 132, b: 255 }   // #0a84ff
+    const GREEN = { r: 52, g: 199, b: 89 }   // #34c759
+    const INK = { r: 10, g: 10, b: 12 }      // #0a0a0c
 
     let W = 0, H = 0
     let rafId = null
@@ -75,15 +75,15 @@ export default function HeroParticleCanvas() {
     function createParticle() {
       const angle = Math.random() * Math.PI * 2
       const speed = BASE_SPEED_MIN + Math.random() * (BASE_SPEED_MAX - BASE_SPEED_MIN)
-      const isViolet = Math.random() < VIOLET_CHANCE
+      const isGreen = Math.random() < GREEN_CHANCE
       return {
         x: Math.random() * (W || 1),
         y: Math.random() * (H || 1),
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         r: PARTICLE_R_MIN + Math.random() * (PARTICLE_R_MAX - PARTICLE_R_MIN),
-        color: isViolet ? VIOLET : WHITE,
-        isViolet,
+        color: isGreen ? GREEN : INK,
+        isGreen,
       }
     }
 
@@ -152,7 +152,7 @@ export default function HeroParticleCanvas() {
 
                   // Check if midpoint is near cursor
                   let lineAlpha = proximity * BASE_LINE_ALPHA_MAX
-                  let lineColor = WHITE
+                  let lineColor = INK
                   if (hasCursor) {
                     const mx = (p.x + q.x) * 0.5 - mouseX
                     const my = (p.y + q.y) * 0.5 - mouseY
@@ -190,8 +190,8 @@ export default function HeroParticleCanvas() {
           if (distSq < cursorSq) {
             const cursorProx = 1 - Math.sqrt(distSq) / CURSOR_RADIUS
             alpha = BASE_PARTICLE_ALPHA + (CURSOR_PARTICLE_ALPHA - BASE_PARTICLE_ALPHA) * cursorProx
-            // Violet particles stay violet near cursor, white particles go blue
-            if (!p.isViolet) color = BLUE
+            // Green particles stay green near cursor, ink particles go blue
+            if (!p.isGreen) color = BLUE
           }
         }
 
@@ -201,7 +201,7 @@ export default function HeroParticleCanvas() {
           return dSq2 < cursorSq ? 1 - Math.sqrt(dSq2) / CURSOR_RADIUS : 0
         })() : 0
         ctx.shadowBlur = 4 + (cursorInfluence * 6)
-        ctx.shadowColor = p.isViolet ? 'rgba(157,111,255,0.6)' : 'rgba(59,158,255,0.6)'
+        ctx.shadowColor = p.isGreen ? 'rgba(52,199,89,0.6)' : 'rgba(10,132,255,0.6)'
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
         ctx.fillStyle = rgba(color, alpha)

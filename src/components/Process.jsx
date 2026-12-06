@@ -92,7 +92,7 @@ export default function Process({ steps = defaultSteps, heading = defaultHeading
         <FadeIn delay={0.05}>
           <h2 className="section-title">
             {heading.line1} <br />
-            <span style={{ background: 'linear-gradient(90deg,#3B9EFF,#9D6FFF)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>{heading.line2}</span>
+            <span style={{ background: 'linear-gradient(90deg,var(--brand),var(--brand-2))', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>{heading.line2}</span>
           </h2>
         </FadeIn>
         <FadeIn delay={0.1}><p className="section-sub">{subhead}</p></FadeIn>

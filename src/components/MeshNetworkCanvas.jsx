@@ -17,17 +17,17 @@ export default function MeshNetworkCanvas({ highlightNodes = [] }) {
       {
         id: 'hub', label: 'Mesh Controller', sub: 'Tailscale VPN Hub', abbr: 'VPN',
         agents: ['Secure Tunnel', 'Smart Routing'],
-        rx: 0.50, ry: 0.14, color: '#3B82F6', glow: 0, state: 'dormant', boostGlow: 0,
+        rx: 0.50, ry: 0.14, color: '#0a84ff', glow: 0, state: 'dormant', boostGlow: 0,
       },
       {
         id: 'cloud', label: 'Cloud Node', sub: 'Always-on VPS', abbr: 'VPS',
         agents: ['Intake Agent', 'Operations Agent'],
-        rx: 0.313, ry: 0.74, color: '#8B5CF6', glow: 0, state: 'dormant', boostGlow: 0,
+        rx: 0.313, ry: 0.74, color: '#34c759', glow: 0, state: 'dormant', boostGlow: 0,
       },
       {
         id: 'local', label: 'Private Node', sub: 'Local Mac Mini', abbr: 'MAC',
         agents: ['Main Agent', 'Librarian', 'Matching (Hermes)'],
-        rx: 0.687, ry: 0.74, color: '#22C55E', glow: 0, state: 'dormant', boostGlow: 0,
+        rx: 0.687, ry: 0.74, color: '#0a84ff', glow: 0, state: 'dormant', boostGlow: 0,
       },
     ]
     const nMap = Object.fromEntries(NODES.map(n => [n.id, n]))
@@ -180,7 +180,7 @@ export default function MeshNetworkCanvas({ highlightNodes = [] }) {
         // Arrowhead tangent along straight edge
         const tanX = ex - sx, tanY = ey - sy
         const aw = 5, ah = 3.2
-        const ac = e.lit > 0.04 ? f.color : '#FFFFFF'
+        const ac = e.lit > 0.04 ? f.color : '#646973'
         const aa = e.lit > 0.04 ? 0.42 + 0.48 * e.lit : 0.14
         ctx.save()
         ctx.translate(ex, ey)
@@ -327,7 +327,7 @@ export default function MeshNetworkCanvas({ highlightNodes = [] }) {
         ctx.shadowColor = nc
         ctx.beginPath()
         ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2)
-        ctx.fillStyle = '#FFFFFF'
+        ctx.fillStyle = '#0a0a0c'
         ctx.fill()
         ctx.shadowBlur = 0
 
@@ -389,7 +389,7 @@ export default function MeshNetworkCanvas({ highlightNodes = [] }) {
       }
 
       ctx.globalAlpha = 1
-      ctx.fillStyle = '#0A0A0C'
+      ctx.fillStyle = '#ffffff'
       ctx.fillRect(0, 0, W, H)
 
       ctx.globalAlpha = fadeAlpha
@@ -424,7 +424,7 @@ export default function MeshNetworkCanvas({ highlightNodes = [] }) {
       NODES.forEach(n => { n.state = 'complete'; n.glow = 1 })
       EDGES.forEach(e => { e.lit = 1 })
       currentTs = 0
-      ctx.fillStyle = '#0A0A0C'
+      ctx.fillStyle = '#ffffff'
       ctx.fillRect(0, 0, W, H)
       drawBgDots()
       drawEdges()

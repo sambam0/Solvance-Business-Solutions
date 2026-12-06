@@ -147,7 +147,7 @@ export default function WorkflowCanvas() {
         ctx.lineWidth = 1.5; ctx.stroke()
 
         const aw = 5, ah = 3.5
-        const ac = e.lit > 0.04 ? f.color : '#FFFFFF'
+        const ac = e.lit > 0.04 ? f.color : '#646973'
         const aa = e.lit > 0.04 ? 0.45 + 0.45 * e.lit : 0.18
         ctx.beginPath()
         ctx.moveTo(tx + 1, ty)
@@ -166,7 +166,7 @@ export default function WorkflowCanvas() {
       const pulse = (n.state === 'active' || n.state === 'complete')
         ? 0.5 + 0.5 * Math.sin(currentTs * 0.0018 + n.rx * 7)
         : 0
-      const nc = n.state === 'complete' ? '#34D399' : n.color
+      const nc = n.state === 'complete' ? '#34c759' : n.color
 
       if (g > 0.04) {
         const bloomR = NS * (1.35 + 0.12 * pulse * g)
@@ -254,7 +254,7 @@ export default function WorkflowCanvas() {
 
         ctx.shadowBlur = 20; ctx.shadowColor = nc
         ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2)
-        ctx.fillStyle = '#FFFFFF'; ctx.fill()
+        ctx.fillStyle = '#0a0a0c'; ctx.fill()
         ctx.shadowBlur = 0
 
         ctx.beginPath(); ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2)
@@ -306,7 +306,7 @@ export default function WorkflowCanvas() {
       }
 
       ctx.globalAlpha = 1
-      ctx.fillStyle = '#0A0A0C'
+      ctx.fillStyle = '#ffffff'
       ctx.fillRect(0, 0, W, H)
 
       ctx.globalAlpha = fadeAlpha
@@ -340,7 +340,7 @@ export default function WorkflowCanvas() {
       setSize()
       NODES.forEach(n => { n.state = 'complete'; n.glow = 1 })
       EDGES.forEach(e => { e.lit = 1 })
-      ctx.fillStyle = '#0A0A0C'
+      ctx.fillStyle = '#ffffff'
       ctx.fillRect(0, 0, W, H)
       drawBgDots(); drawEdges(); NODES.forEach(drawNode)
     }

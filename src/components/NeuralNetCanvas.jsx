@@ -36,8 +36,8 @@ export default function NeuralNetCanvas() {
     const PULSE_TRAIL = 10
     const BLOOM_TOTAL_MS = 520
 
-    const BLUE = [59, 158, 255]
-    const VIOLET = [157, 111, 255]
+    const BLUE = [10, 132, 255]   // #0a84ff
+    const GREEN = [52, 199, 89]   // #34c759
 
     // Pre-allocated edge buffers — no per-frame allocation on hot path
     const MAX_EDGES = NODE_COUNT * MAX_CONN
@@ -58,15 +58,15 @@ export default function NeuralNetCanvas() {
     const nodes = []
 
     function createNode() {
-      const isViolet = Math.random() < 0.1
+      const isGreen = Math.random() < 0.1
       return {
         x: Math.random() * (W || 1),
         y: Math.random() * (H || 1),
         baseX: 0,
         baseY: 0,
         r: NODE_R_MIN + Math.random() * (NODE_R_MAX - NODE_R_MIN),
-        color: isViolet ? VIOLET : BLUE,
-        isViolet,
+        color: isGreen ? GREEN : BLUE,
+        isGreen,
         // Breathing oscillation
         phaseX: Math.random() * Math.PI * 2,
         phaseY: Math.random() * Math.PI * 2,
@@ -124,7 +124,7 @@ export default function NeuralNetCanvas() {
       }
       if (!candidates.length) return
       const toIdx = candidates[Math.floor(Math.random() * candidates.length)]
-      const c = color || (Math.random() < 0.82 ? BLUE : VIOLET)
+      const c = color || (Math.random() < 0.82 ? BLUE : GREEN)
       pulses.push({
         fromIdx,
         toIdx,
@@ -195,7 +195,7 @@ export default function NeuralNetCanvas() {
         const bloomBoost = Math.max(ni.bloomT, nj.bloomT) * 0.14
         alpha = Math.min(0.38, alpha + bloomBoost)
 
-        const color = ni.isViolet && nj.isViolet ? VIOLET : BLUE
+        const color = ni.isGreen && nj.isGreen ? GREEN : BLUE
         ctx.beginPath()
         ctx.moveTo(ni.x, ni.y)
         ctx.lineTo(nj.x, nj.y)

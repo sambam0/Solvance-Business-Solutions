@@ -6,7 +6,7 @@ import { LEGAL } from './LegalPage.jsx'
 const STEPS = ['Where can we reach you?', 'What is stuck?', 'What do you run today?']
 
 const promises = [
-  'A few short questions. The call is free.',
+  'No commitment. The call is free.',
   'A written, fixed-price quote after the audit.',
   'You own everything we build.',
 ]
@@ -101,7 +101,7 @@ export default function AuditCTA() {
           </FadeIn>
           <FadeIn delay={0.06}>
             <p className="audit-lede">
-              We&apos;ll look at what you run today, what it costs you, and what we&apos;d build to replace or upgrade it.
+              We&apos;ll find what&apos;s costing you money and hours, then tell you what we&apos;d build to fix it and increase revenue.
             </p>
             <ul className="audit-promises">
               {promises.map((p) => (

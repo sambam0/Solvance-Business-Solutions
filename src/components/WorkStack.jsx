@@ -1,47 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
-import FadeIn, { Stagger, StaggerItem } from './FadeIn.jsx'
+import { useEffect, useRef } from 'react'
+import FadeIn from './FadeIn.jsx'
+import { mountScrollStack } from '../lib/scroll-stack.js'
+import './WorkStack.css'
 import SpringCard from './SpringCard.jsx'
 import { clientProof, alsoBuiltFor } from '../data/clientProof.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 
 export default function WorkStack() {
-  const [index, setIndex] = useState(0)
   const trackRef = useRef(null)
   const isDemo = clientProof.every((p) => p.demo)
 
-  // On narrow screens the list is a swipeable track; keep the dots in sync.
   useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-    let frame = 0
-    const onScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const items = [...track.children]
-        const origin = track.getBoundingClientRect().left
-        let nearest = 0
-        let best = Infinity
-        items.forEach((item, i) => {
-          const d = Math.abs(item.getBoundingClientRect().left - origin)
-          if (d < best) { best = d; nearest = i }
-        })
-        setIndex(nearest)
-      })
-    }
-    track.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      track.removeEventListener('scroll', onScroll)
-    }
+    if (trackRef.current) return mountScrollStack(trackRef.current, 'nav.top')
   }, [])
-
-  const goTo = (i) => {
-    const track = trackRef.current
-    const item = track?.children[i]
-    if (!item) return
-    track.scrollTo({ left: item.offsetLeft - track.children[0].offsetLeft, behavior: 'smooth' })
-  }
 
   return (
     <section id="work" className="work-section">
@@ -61,10 +33,12 @@ export default function WorkStack() {
           </p>
         </FadeIn>
 
-        <Stagger as="ul" className="proof-list" ref={trackRef}>
+        <ol className="proof-list scroll-work-stack" ref={trackRef} aria-label="Build demonstrations">
           {clientProof.map((project, i) => (
-            <StaggerItem as="li" className="proof-item" key={`${project.name}-${i}`}>
+            <li className="proof-item" data-stack-item key={`${project.name}-${i}`} style={{ zIndex: i + 1 }}>
+              <div className="proof-motion" data-stack-motion>
               <SpringCard className={`surface proof-panel proof-${project.theme || 'elevated'}`} hoverY={-3}>
+                <div className="proof-content" data-stack-content>
                 <div className="proof-left">
                   <p className="proof-meta">
                     <span className="proof-index mono">{pad(i + 1)} / {pad(clientProof.length)}</span>
@@ -89,23 +63,13 @@ export default function WorkStack() {
                   </ul>
                   {project.outcome && <p className="proof-outcome">{project.outcome}</p>}
                 </div>
+                </div>
+                <div className="proof-shade" data-stack-shade aria-hidden="true" />
               </SpringCard>
-            </StaggerItem>
+              </div>
+            </li>
           ))}
-        </Stagger>
-
-        <div className="proof-dots" role="group" aria-label="Choose a panel">
-          {clientProof.map((project, i) => (
-            <button
-              key={`${project.name}-dot-${i}`}
-              type="button"
-              aria-current={index === i ? 'true' : undefined}
-              aria-label={`Show panel ${i + 1} of ${clientProof.length}: ${project.name}`}
-              className={`proof-dot${index === i ? ' active' : ''}`}
-              onClick={() => goTo(i)}
-            />
-          ))}
-        </div>
+        </ol>
 
         {alsoBuiltFor.length > 0 && (
           <div className="also-built">

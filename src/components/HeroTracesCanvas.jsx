@@ -28,9 +28,9 @@ export default function HeroTracesCanvas() {
     let isIntersecting = false
 
     /* ── Color helpers ── */
-    const BLUE   = [59, 158, 255]   // #3B9EFF
-    const VIOLET = [157, 111, 255]  // #9D6FFF
-    const WHITE  = [240, 240, 245]  // #F0F0F5
+    const BLUE  = [10, 132, 255]   // #0a84ff
+    const GREEN = [52, 199, 89]    // #34c759
+    const INK   = [10, 10, 12]     // #0a0a0c
 
     function rgba(rgb, a) {
       return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`
@@ -42,8 +42,8 @@ export default function HeroTracesCanvas() {
     function pickColor() {
       const r = Math.random()
       if (r < 0.60) return BLUE
-      if (r < 0.90) return WHITE
-      return VIOLET
+      if (r < 0.90) return INK
+      return GREEN
     }
 
     function degToRad(deg) { return (deg * Math.PI) / 180 }

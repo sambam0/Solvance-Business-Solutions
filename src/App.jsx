@@ -35,7 +35,7 @@ const team = [
 const faqs = [
   {
     q: 'Do you only do AI?',
-    a: 'No. We find the bottleneck first, then build the fix — a website, custom software or app, an AI system, or training. AI is one of the measures.',
+    a: 'No. We identify what\'s costing the business money and hours, then build the system that fixes it and increases revenue. Website, software, AI, or training. AI is one of the measures.',
   },
   {
     q: "I'm not sure what I need — is that okay?",
@@ -69,7 +69,7 @@ export default function App() {
   useSmoothScroll()
 
   useEffect(() => {
-    document.title = 'Solvance — Find the bottleneck. Build the fix.'
+    document.title = 'Solvance — Find the Bottleneck. Build the Fix.'
 
     // Pinned sections measure the page; re-measure once webfonts settle.
     let cancelled = false

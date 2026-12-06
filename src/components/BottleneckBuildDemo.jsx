@@ -7,24 +7,24 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const STATES = [
   {
-    label: '01 · Scattered work',
-    title: 'Tools and tasks everywhere',
-    body: 'Spreadsheets, inboxes, half-built workflows. The business runs — but every day leaks time.',
+    label: '01 · Work stacks up',
+    title: 'Every department bleeds time',
+    body: 'Sales chases leads in one tool, delivery tracks jobs in another, finance chases payments manually. Every function leaks money, time, or both.',
   },
   {
-    label: '02 · Diagnosis',
-    title: 'Find the real bottleneck',
-    body: 'We map where work stalls: the site, the ops tool, the manual process, or the team’s missing system.',
+    label: '02 · Find the pressure',
+    title: 'Map where the business stalls',
+    body: 'We trace the flow across every function — where work piles up, revenue slips, and hours burn on tasks a system would handle. That\'s the bottleneck.',
   },
   {
-    label: '03 · Route the fix',
-    title: 'Build only what removes it',
-    body: 'Website, custom software, AI automation, or training — whichever measure actually unblocks the work.',
+    label: '03 · Route the build',
+    title: 'Build only what unblocks it',
+    body: 'Website, software, AI, or training. Whichever removes the bottleneck and increases revenue, from a single workflow to the system the whole business runs on.',
   },
   {
-    label: '04 · Owned system',
-    title: 'One connected operation',
-    body: 'You own the code, the docs, and the running system. Capacity comes back to the people who matter.',
+    label: '04 · Owned operation',
+    title: 'One connected business',
+    body: 'Every function flows. The team stops patching gaps and starts doing the actual work. You own the code, docs, and system — no lock-in, no handoff fee.',
   },
 ]
 
@@ -35,18 +35,18 @@ const NAV_CLEARANCE = 88
 const VIEW_W = 480
 const VIEW_H = 320
 const ROW_Y = 96
-const NODE_W = 76
+const NODE_W = 80
 const NODE_H = 36
 
-// How work moves through the business. `dy` / `rot` are the scattered offsets.
+// Company-scale functions. `dy` / `rot` are the scattered offsets.
 const STAGES = [
-  { label: 'Lead', x: 56, dy: -20, rot: -4 },
-  { label: 'Quote', x: 148, dy: 14, rot: 3 },
-  { label: 'Schedule', x: 240, dy: -8, rot: -2 },
-  { label: 'Deliver', x: 332, dy: 24, rot: 4 },
-  { label: 'Invoice', x: 424, dy: -14, rot: -3 },
+  { label: 'Marketing', x: 56, dy: -20, rot: -4 },
+  { label: 'Sales', x: 148, dy: 14, rot: 3 },
+  { label: 'Delivery', x: 240, dy: -8, rot: -2 },
+  { label: 'Finance', x: 332, dy: 24, rot: 4 },
+  { label: 'Service', x: 424, dy: -14, rot: -3 },
 ]
-const STUCK = 1
+const STUCK = 2
 // Until the measures appear, the operation sits centered in the frame.
 const OP_SHIFT = 40
 
@@ -61,13 +61,13 @@ const MEASURES = [
 ]
 const CHOSEN = 1
 
-// Work piling up in front of the stuck stage, then flowing once it is rebuilt.
+// Work piling up in front of Delivery, then flowing once it is rebuilt.
 const QUEUE = [
-  { x: 100, y: 104, toX: 102 },
-  { x: 91, y: 111, toX: 194 },
-  { x: 101, y: 116, toX: 286 },
-  { x: 92, y: 123, toX: 378 },
-  { x: 99, y: 129, toX: 462 },
+  { x: 192, y: 104, toX: 102 },
+  { x: 183, y: 111, toX: 194 },
+  { x: 193, y: 116, toX: 286 },
+  { x: 184, y: 123, toX: 378 },
+  { x: 191, y: 129, toX: 462 },
 ]
 
 const stageY = (s) => ROW_Y + s.dy
@@ -250,7 +250,7 @@ export default function BottleneckBuildDemo() {
               className="bbd-svg"
               viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
               role="img"
-              aria-label="Five stages of a business — lead, quote, schedule, deliver, invoice. Work piles up at the quote stage, a diagnosis flags it, one measure is built to fix it, and work flows again."
+              aria-label="A business pipeline — Marketing, Sales, Delivery, Finance, Service — jams at Delivery, gets diagnosed and rebuilt, then flows end-to-end."
             >
               <defs>
                 <linearGradient
@@ -335,12 +335,12 @@ export default function BottleneckBuildDemo() {
               <g className="bbd-op">
                 <g className="bbd-tags" transform={`translate(${STAGES[STUCK].x} ${ROW_Y})`}>
                   <g className="bbd-tag bbd-tag-stuck">
-                    <rect x="-39" y="-48" width="78" height="18" rx="9" />
-                    <text y="-39" dy="0.35em">Bottleneck</text>
+                    <rect x="-43" y="-48" width="86" height="18" rx="9" />
+                    <text y="-39" dy="0.35em">Choke Point</text>
                   </g>
                   <g className="bbd-tag bbd-tag-built">
-                    <rect x="-30" y="-48" width="60" height="18" rx="9" />
-                    <text y="-39" dy="0.35em">Rebuilt</text>
+                    <rect x="-35" y="-48" width="70" height="18" rx="9" />
+                    <text y="-39" dy="0.35em">Unblocked</text>
                   </g>
                 </g>
               </g>
@@ -361,11 +361,11 @@ export default function BottleneckBuildDemo() {
               <g transform={`translate(24 ${VIEW_H - 38})`}>
                 <g className="bbd-status">
                   <circle className="bbd-live" cx="4" cy="0" r="3.5" />
-                  <text className="bbd-status-text" x="16" dy="0.35em">Running. Code, docs, and system are yours.</text>
+                  <text className="bbd-status-text" x="16" dy="0.35em">End-to-end. Code, docs, and system are yours.</text>
                 </g>
               </g>
             </svg>
-            <div className="bbd-caption">Bottleneck → diagnosis → owned build</div>
+            <div className="bbd-caption">Diagnosis → choke point → owned system</div>
             <span className="bbd-frame-glow" aria-hidden="true" />
           </div>
         </div>

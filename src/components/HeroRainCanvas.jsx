@@ -20,8 +20,8 @@ const CHARS =
   '0123456789' +
   '{}[]<>/=;:.|&@#$%^*+-~'
 
-const BLUE = [59, 158, 255]   // #3B9EFF — Bay Signal Blue
-const VIOLET = [157, 111, 255] // #9D6FFF — Studio Violet
+const BLUE = [10, 132, 255]   // #0a84ff — Signal Blue
+const GREEN = [52, 199, 89]   // #34c759 — Signal Green
 
 const FONT_SIZE = 14
 const COL_SPACING = 22
@@ -49,9 +49,9 @@ export default function HeroRainCanvas() {
       // Distribute across full canvas height so rain looks populated from frame 1
       const startY = Math.random() * (H + trailLength * FONT_SIZE)
       const speed = 0.3 + Math.random() * 0.7 // px per frame (~18-60fps-adjusted)
-      // ~18% of columns are violet
-      const isViolet = Math.random() < 0.18
-      const rgb = isViolet ? VIOLET : BLUE
+      // ~18% of columns are green
+      const isGreen = Math.random() < 0.18
+      const rgb = isGreen ? GREEN : BLUE
       // Pre-generate character sequence
       const chars = Array.from({ length: maxChars }, () =>
         CHARS[Math.floor(Math.random() * CHARS.length)]
@@ -187,7 +187,7 @@ export default function HeroRainCanvas() {
           col.trailLength = 8 + Math.floor(Math.random() * 16)
           // Small chance to flip color on reset
           if (Math.random() < 0.15) {
-            col.rgb = col.rgb === VIOLET ? BLUE : (Math.random() < 0.22 ? VIOLET : BLUE)
+            col.rgb = col.rgb === GREEN ? BLUE : (Math.random() < 0.22 ? GREEN : BLUE)
           }
         }
       }

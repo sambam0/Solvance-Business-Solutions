@@ -1,18 +1,18 @@
 import { motion } from 'framer-motion'
 import FadeIn, { Stagger, StaggerItem, EASE_OUT } from './FadeIn.jsx'
 
-const principles = [
+const outcomes = [
   {
-    title: 'You own it',
-    body: 'The software belongs to your business. No recurring lock-in. It adds to what the business is worth.',
+    title: 'Lower operating costs',
+    body: 'Manual work and legacy tools carry a cost no one tracks. The system that removes the bottleneck takes that overhead off the people who were carrying it.',
   },
   {
-    title: 'Built around the work',
-    body: 'We build around how your team already operates, so they actually use it.',
+    title: 'Capture missed revenue',
+    body: 'Slow sites and manual intake lose buyers before they reach your team. A conversion-first website or automated intake system closes that gap.',
   },
   {
-    title: 'One connected operation',
-    body: 'Site, software, and automation in one place — instead of spreadsheets and logins that do not talk.',
+    title: 'Get your hours back',
+    body: 'Every hour spent on manual admin, coordination, or tool-switching is an hour not spent growing the business. A purpose-built system gives those hours back.',
   },
 ]
 
@@ -27,18 +27,18 @@ export default function OutcomeProof() {
       <div className="wrap">
         <FadeIn>
           <h2 className="section-title">
-            Your best people get<br />
-            <span className="brand-line">their time back.</span>
+            What actually changes<br />
+            <span className="brand-line">when the fix ships.</span>
           </h2>
         </FadeIn>
         <FadeIn delay={0.06}>
           <p className="section-sub outcomes-sub">
-            First we take the repetitive work off their plate. Then we give them systems — and teach them to run them.
+            Every build Solvance delivers is measured against three things: money saved, revenue added, and hours returned to the people doing the work.
           </p>
         </FadeIn>
 
         <Stagger className="outcome-cols">
-          {principles.map((p) => (
+          {outcomes.map((p) => (
             <div className="outcome-col" key={p.title}>
               <motion.span className="outcome-rule" variants={rule} aria-hidden="true" />
               <StaggerItem>
@@ -51,8 +51,8 @@ export default function OutcomeProof() {
 
         <FadeIn>
           <p className="outcome-close">
-            <strong>One build, accountable end to end.</strong>{' '}
-            Diagnosis, build, and handoff from the same people. Websites, software, AI, or training — whichever removes the bottleneck.
+            <strong>You own everything we build.</strong>{' '}
+            Code, documentation, and running systems are yours — built around how your team actually works, connected end to end. No lock-in, no handoff fee.
           </p>
         </FadeIn>
       </div>
